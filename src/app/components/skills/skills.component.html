@@ -4,54 +4,16 @@
         <app-floating-image [delay]="i + ''" [src]="srcFor(img)"></app-floating-image>
     </ng-container>
 </div>
-<h1 class="text-glow-purple text-center my-5">SOFT SKILLS</h1>      
-<div class="soft-skills mt-auto d-flex flex-wrap justify-content-center my-5">
-    <div class="toast show mb-2 bg-success text-light" role="alert" aria-live="assertive" aria-atomic="true">
+<h1 class="text-glow-purple text-center my-5">SOFT SKILLS</h1>
+<div class="soft-skills my-5">
+    <div *ngFor="let skill of softSkills" [class]="'toast show text-light bg-' + skill.color" role="alert"
+        aria-live="assertive" aria-atomic="true">
         <div class="toast-header bg-gray-emphasis text-light">
-            <strong class="me-auto">Teamwork</strong>
+            <i [class]="'bi bi-' + skill.icon + ' me-2 soft-skill-icon'" aria-hidden="true"></i>
+            <strong class="me-auto">{{ skill.title }}</strong>
         </div>
         <div class="toast-body text-dark">
-            I collaborate effectively with others to achieve shared goals and support a positive team environment.
-        </div>
-    </div>
-    <div class="toast show mb-2 bg-info text-light" role="alert" aria-live="assertive" aria-atomic="true">
-        <div class="toast-header bg-gray-emphasis text-light">
-            <strong class="me-auto">Communication</strong>
-        </div>
-        <div class="toast-body text-dark">
-            I communicate clearly and professionally, whether in writing or speaking, adapting to different audiences.
-        </div>
-    </div>
-    <div class="toast show mb-2 bg-danger text-light" role="alert" aria-live="assertive" aria-atomic="true">
-        <div class="toast-header bg-gray-emphasis text-light">
-            <strong class="me-auto">Problem-Solving</strong>
-        </div>
-        <div class="toast-body text-dark">
-            I approach challenges logically and creatively to find effective and efficient solutions.
-        </div>
-    </div>
-    <div class="toast show mb-2 bg-warning text-light" role="alert" aria-live="assertive" aria-atomic="true">
-        <div class="toast-header bg-gray-emphasis text-light">
-            <strong class="me-auto">Proactive</strong>
-        </div>
-        <div class="toast-body text-dark">
-            I take initiative and act without waiting for instructions, always seeking opportunities to add value.
-        </div>
-    </div>
-    <div class="toast show mb-2 bg-secondary text-light" role="alert" aria-live="assertive" aria-atomic="true">
-        <div class="toast-header bg-gray-emphasis text-light">
-            <strong class="me-auto">Adaptability</strong>
-        </div>
-        <div class="toast-body text-dark">
-            I stay flexible and open to change, quickly adjusting to new environments and technologies.
-        </div>
-    </div>
-    <div class="toast show mb-2 bg-primary text-light" role="alert" aria-live="assertive" aria-atomic="true">
-        <div class="toast-header bg-gray-emphasis text-light">
-            <strong class="me-auto">Time Management</strong>
-        </div>
-        <div class="toast-body text-dark">
-            I organize tasks efficiently and prioritize deadlines to ensure timely delivery of high-quality work.
+            {{ skill.description }}
         </div>
     </div>
 </div>

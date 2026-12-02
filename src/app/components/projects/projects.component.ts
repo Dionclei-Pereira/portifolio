@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 
 interface Project {
   icons: string[];
-  img: string;
+  icon: string;
   title: string;
   description: string;
   link: string;
@@ -21,7 +21,7 @@ export class ProjectsComponent {
   projects: Project[] = [
     {
       icons: ['Spring', 'Java', 'RabbitMQ'],
-      img: 'microservices',
+      icon: 'cart3',
       title: 'Ecommerce',
       description: 'Microservices e-commerce API with Spring Boot, Spring Security (JWT with RSA), RabbitMQ messaging, Eureka discovery and centralized config.',
       link: 'https://github.com/Dionclei-Pereira/ecommerce',
@@ -30,7 +30,7 @@ export class ProjectsComponent {
     },
     {
       icons: ['Java', 'Spring', 'Angular'],
-      img: 'game-list',
+      icon: 'link-45deg',
       title: 'URL Shortener',
       description: 'Full stack URL shortener with Spring Boot REST API (JWT HMAC, MySQL), Angular 19 frontend and Docker Compose setup.',
       link: 'https://github.com/Dionclei-Pereira/url-shortener',
@@ -39,7 +39,7 @@ export class ProjectsComponent {
     },
     {
       icons: ['Java', 'Spring', 'Angular'],
-      img: 'process',
+      icon: 'chat-dots-fill',
       title: 'dChat',
       description: 'Full stack real-time chat with Spring Boot WebSocket + STOMP, RabbitMQ routing, MongoDB persistence and Angular frontend.',
       link: 'https://github.com/Dionclei-Pereira/dChat',
@@ -47,8 +47,17 @@ export class ProjectsComponent {
       tags: ['Java 21', 'WebSocket', 'RabbitMQ', 'MongoDB', 'Angular']
     },
     {
+      icons: ['PHP.svg', 'Laravel.svg', 'React.svg'],
+      icon: 'magic',
+      title: 'Akinator',
+      description: 'Full stack character guessing game with Laravel, React 19 and Tailwind. The engine scores every answer, picks the best next question and learns new characters from each match, with TanStack Router and Zustand on the frontend.',
+      link: 'https://github.com/Dionclei-Pereira/akinator',
+      color: 'purple',
+      tags: ['PHP 8.3', 'Laravel 13', 'React 19', 'TypeScript', 'TanStack Router', 'Zustand', 'Tailwind 4', 'SQLite', 'Vite']
+    },
+    {
       icons: ['Spring', 'Java', 'Hibernate'],
-      img: 'game-list',
+      icon: 'controller',
       title: 'Game List',
       description: 'REST API for game collections with JWT auth (HMAC), Caffeine cache, pagination, Hibernate/JPA and role-based access.',
       link: 'https://github.com/Dionclei-Pereira/dslist',
@@ -57,7 +66,7 @@ export class ProjectsComponent {
     },
     {
       icons: ['Angular', 'TypeScript', 'Bootstrap'],
-      img: 'process',
+      icon: 'cpu',
       title: 'ProcessSIM',
       description: 'Real-time CPU scheduling simulator in Angular visualizing FIFO, SJF, Round-Robin and priority scheduling.',
       link: 'https://github.com/Dionclei-Pereira/ProcessSIM',
@@ -66,7 +75,7 @@ export class ProjectsComponent {
     },
     {
       icons: ['PHP.svg', 'Laravel.svg', 'Bootstrap'],
-      img: 'portifolio',
+      icon: 'braces',
       title: 'API Playground',
       description: 'Laravel 13 + PHP 8.3 playground API for experimenting with REST endpoints, validation and testing with PHPUnit.',
       link: 'https://github.com/Dionclei-Pereira/api-playground',
@@ -95,6 +104,11 @@ export class ProjectsComponent {
   next(): void {
     if (this.index >= (this.projects.length - 1) || this.isFading) return;
     this.changeProject(this.index + 1);
+  }
+
+  goTo(value: number): void {
+    if (value === this.index || this.isFading) return;
+    this.changeProject(value);
   }
 
   open(link: string): void {
